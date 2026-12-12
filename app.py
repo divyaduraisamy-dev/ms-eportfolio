@@ -3,14 +3,23 @@
     uv run streamlit run app.py --server.port 8501 --server.headless true
 """
 
+import importlib
 from html import escape
 from pathlib import Path
 
 import streamlit as st
 
+import heat_model
 import portfolio_content as content
 import site_effects as fx
 import walk_planner
+
+# Streamlit reruns this file on every visit but keeps the other files loaded from the first time.
+# After a push, that mixes new and old code (the live site broke once until a reboot), so reload
+# them each run. heat_model comes before walk_planner, which uses it. The trained model itself stays
+# cached (st.cache_resource), so this costs very little.
+for module in (heat_model, walk_planner, content, fx):
+    importlib.reload(module)
 
 st.set_page_config(page_title=content.SITE_TITLE, layout="wide")
 HERE = Path(__file__).resolve().parent
