@@ -1,0 +1,19 @@
+# This file tells uv what your project needs. You don't edit it by hand
+# in this course — ask Claude to add dependencies for you.
+# Keep it in sync with requirements.txt (Streamlit Community Cloud reads that one).
+
+[project]
+name = "ms-eportfolio"
+version = "0.1.0"
+description = "Divya Duraisamy's MS Applied Data Science ePortfolio"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=3.1.1",
+    "requests>=2.34.2",
+    "scikit-learn>=1.9.1",
+    "streamlit>=1.65",
+]
+
+[tool.uv]
+# Use uv's own Python, never a system or Anaconda one.
+python-preference = "only-managed"
