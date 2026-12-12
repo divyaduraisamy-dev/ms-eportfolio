@@ -27,36 +27,37 @@ class Outcome:
     official: str       # the program's wording
     plain: str          # what it means, for someone outside data science
     color: str
+    ink: str = "#000000"  # text on the colour: cream on the three dark colours, black on the rest
 
 
 OUTCOMES = [
     Outcome(1, "Collecting data",
             "Collect, store, and access data by identifying and leveraging applicable technologies",
             "Finding the right information, gathering it, and keeping it organized so it can be used.",
-            "#5b9bf0"),
+            "#8DA28C"),
     Outcome(2, "Insight to action",
             "Create actionable insight across a range of contexts (e.g. societal, business, political), using data "
             "and the full data science life cycle",
             "Taking a real question all the way from raw data to an answer someone can act on.",
-            "#4cc27a"),
+            "#728C00"),
     Outcome(3, "Charts and models",
             "Apply visualization and predictive models to help generate actionable insight",
             "Using charts to show patterns, and models that learn from past data to make predictions.",
-            "#b08ae8"),
+            "#7C5C6F", "#f2ead3"),
     Outcome(4, "Programming",
             "Use programming languages such as R and Python to support the generation of actionable insight",
             "Writing code that does the analysis, so it can be checked, repeated and built into tools.",
-            "#f19a4f"),
+            "#FFAD7B"),
     Outcome(5, "Communicating",
             "Communicate insights gained via visualization and analytics to a broad range of audiences "
             "(including project sponsors and technical team leads)",
             "Explaining what the data says so that anyone, expert or not, can understand and use it.",
-            "#e8c63c"),
+            "#2f4b5b", "#f2ead3"),
     Outcome(6, "Ethics",
             "Apply ethics in the development, use and evaluation of data and predictive models "
             "(e.g., fairness, bias, transparency, privacy)",
             "Being fair, honest about limits, open about how things work, and careful with people's data.",
-            "#f0716a"),
+            "#A4530C", "#f2ead3"),
 ]
 OUTCOME = {o.number: o for o in OUTCOMES}
 

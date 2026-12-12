@@ -20,12 +20,13 @@ HERE = Path(__file__).resolve().parent
 
 def chip(number: int) -> str:
     o = content.OUTCOME[number]
-    return f'<span class="p-chip" style="--oc:{o.color}"><b>{o.number}</b>{escape(o.short)}</span>'
+    circle = "rgba(255,255,255,.55)" if o.ink == "#000000" else "rgba(0,0,0,.3)"
+    return f'<span class="p-chip" style="--oc:{o.color};--oi:{o.ink};--ob:{circle}"><b>{o.number}</b>{escape(o.short)}</span>'
 
 
 def dot(number: int) -> str:
     o = content.OUTCOME[number]
-    return f'<span class="p-dot" style="--oc:{o.color}" title="{escape(o.short)}">{o.number}</span>'
+    return f'<span class="p-dot" style="--oc:{o.color};--oi:{o.ink}" title="{escape(o.short)}">{o.number}</span>'
 
 
 def project_link(project: content.Project, text: str) -> str:

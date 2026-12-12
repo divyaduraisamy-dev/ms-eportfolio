@@ -148,14 +148,14 @@ _PAGE_CSS = """
   .p-draft { font-family: "Rubik", sans-serif; font-size: .85rem; border: 1px dashed currentColor; padding: .45rem .8rem;
              border-radius: 6px; display: inline-block; margin: .6rem 0 0; opacity: .85; }
 
-  /* Outcome colour chips: the same colour wherever an outcome appears. Black text reads on all six. */
+  /* Outcome colour chips: the same colour wherever an outcome appears. Text colour per outcome (--oi). */
   .p-chip { display: inline-flex; align-items: center; gap: .35em; font-family: "Rubik", sans-serif; font-size: .8rem;
-            font-weight: 500; color: #000; background: var(--oc); border-radius: 999px; padding: .2em .7em .2em .25em;
+            font-weight: 500; color: var(--oi, #000); background: var(--oc); border-radius: 999px; padding: .2em .7em .2em .25em;
             margin: 0 .35em .4em 0; text-decoration: none; white-space: nowrap; }
   .p-chip b { display: inline-grid; place-items: center; width: 1.45em; height: 1.45em; border-radius: 50%;
-              background: rgba(255,255,255,.55); font-weight: 700; }
+              background: var(--ob, rgba(255,255,255,.55)); font-weight: 700; }
   .p-dot { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%; background: var(--oc);
-           color: #000; font-family: "Rubik", sans-serif; font-weight: 700; font-size: .8rem; margin-right: .3em; }
+           color: var(--oi, #000); font-family: "Rubik", sans-serif; font-weight: 700; font-size: .8rem; margin-right: .3em; }
 
   /* Project cards on the Overview */
   .p-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.1rem; margin: 1rem 0 0; }
