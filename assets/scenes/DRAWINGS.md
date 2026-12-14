@@ -1,6 +1,6 @@
-# Drawings for the scroll Overview
+# Drawings for the Projects page scenes
 
-Save each drawing in `ms-eportfolio/assets/overview/`, named exactly as listed. The page picks a file up
+Save each drawing in `ms-eportfolio/assets/scenes/`, named exactly as listed. The page picks a file up
 on its next run, so there's nothing else to change. Until a file of yours is there, the page uses the
 stand-in of the same name from `stand-ins/` (drawn in your marker-and-scribble style by
 `stand-ins/make_stand_ins.py`).
@@ -10,7 +10,7 @@ stand-in of the same name from `stand-ins/` (drawn in your marker-and-scribble s
 - **Scene drawings** have two layers, like the Recipe Finder art: `name-ink.webp` (the black lines, which
   turn cream on the dark page) and, if it has colour, `name-color.webp` (used as it is). Transparent
   background, about 1000 px wide.
-- **Outcome pieces** (the small drawings that travel to the bubbles) have `name-ink.webp` for the lines
+- **Outcome pieces** (the small drawings under each project's drawing, one per outcome it shows) have `name-ink.webp` for the lines
   and `name-fill.webp` for the part to colour, scribbled or filled in **black**. The page paints that
   part in the outcome's exact colour, so you don't have to match the hex codes. (A `name-color.webp`
   instead of `-fill` is used as it is.) About 300 × 300 px, transparent background.
@@ -31,11 +31,11 @@ To replace one, save a new drawing with the same name.
 | ☑ | `food-scene` | Your tables of grocery bags (ink + colour) |
 | ☑ | `recipe-scene` | Your "Show me recipes" bowl beside the can with the "Try it out" hand (ink + colour) |
 | ☐ | `books-scene` | Next Chapter. **Stand-in for now:** a stack of books and a reading lamp |
-| ☑ | `bubble` | The frame around each bubble: the hand-drawn box from your password page (ink only) |
+| ☑ | `bubble` | The frame around each heading bubble ("The problem", "What I did"): the hand-drawn box from your password page (ink only) |
 
 ## 2. Outcome pieces
 
-One piece per outcome, used in every scene. All six are stand-ins for now.
+One piece per outcome, shown under every project's drawing. All six are stand-ins for now.
 
 | Done | File name | What to draw |
 |---|---|---|
@@ -47,7 +47,7 @@ One piece per outcome, used in every scene. All six are stand-ins for now.
 | ☐ | `piece-6-ethics` | A balance scale |
 
 **Optional, per project:** a piece named for its scene is used in that scene only, instead of the shared
-one. For example `dog-3-model` (a thermometer) replaces the bar chart in the dog scene alone. The scene
+one. For example `dog-3-model` (a thermometer) replaces the bar chart for the dog project alone. The scene
 names are `dog`, `food`, `books` and `recipe`; the outcome endings are `1-data`, `2-action`, `3-model`,
 `4-code`, `5-communicate` and `6-ethics`. Some ideas:
 
@@ -57,6 +57,3 @@ names are `dog`, `food`, `books` and `recipe`; the outcome endings are `1-data`,
 | food | `food-2-action` a hand holding out an apple · `food-4-code` a notebook page · `food-5-communicate` a megaphone |
 | books | `books-1-data` a card-catalog drawer · `books-3-model` a magnifying glass over a book · `books-6-ethics` a shield |
 | recipe | `recipe-1-data` a jar on a shelf · `recipe-2-action` a pot with steam · `recipe-5-communicate` a recipe card · `recipe-6-ethics` a heart with a spoon |
-
-*Six Sigma isn't on the Overview while you decide whether to keep it. If it stays, it needs a
-`sigma-scene` (for example a stopwatch beside a walking path) and its five bubbles.*

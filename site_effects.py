@@ -106,8 +106,7 @@ def logo_loader(speed: float = 1.0) -> None:
 
 
 # Page-wide styles: hide Streamlit's own top bar, run the header edge to edge, the handwriting body
-# font, the light colour scheme, and the ePortfolio's own pieces (outcome dots, sections). The Overview's
-# scenes bring their own styles (overview_scenes.py).
+# font, the light colour scheme, and the ePortfolio's own pieces (cards, outcome colours, tool frames).
 _PAGE_CSS = """
 <style>
   [data-testid="stHeader"] { display: none; }
@@ -149,23 +148,38 @@ _PAGE_CSS = """
   .p-draft { font-family: "Rubik", sans-serif; font-size: .85rem; border: 1px dashed currentColor; padding: .45rem .8rem;
              border-radius: 6px; display: inline-block; margin: .6rem 0 0; opacity: .85; }
 
-  /* Outcome colour dots on the Projects page. Text colour per outcome (--oi). */
+  /* Outcome colour chips: the same colour wherever an outcome appears. Text colour per outcome (--oi). */
+  .p-chip { display: inline-flex; align-items: center; gap: .35em; font-family: "Rubik", sans-serif; font-size: .8rem;
+            font-weight: 500; color: var(--oi, #000); background: var(--oc); border-radius: 999px; padding: .2em .7em .2em .25em;
+            margin: 0 .35em .4em 0; text-decoration: none; white-space: nowrap; }
+  .p-chip b { display: inline-grid; place-items: center; width: 1.45em; height: 1.45em; border-radius: 50%;
+              background: var(--ob, rgba(255,255,255,.55)); font-weight: 700; }
   .p-dot { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%; background: var(--oc);
            color: var(--oi, #000); font-family: "Rubik", sans-serif; font-weight: 700; font-size: .8rem; margin-right: .3em; }
 
+  /* Project cards on the Overview */
+  .p-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.1rem; margin: 1rem 0 0; }
+  .p-card { border: 1px solid currentColor; border-radius: 14px; padding: 1.1rem 1.2rem 1rem; display: flex; flex-direction: column; }
+  .p-card h3 { font-size: 1.75rem; margin: .1rem 0 .15rem; line-height: 1.05; padding: 0; }
+  .p-card .p-sub { font-family: "Rubik", sans-serif; font-size: .9rem; opacity: .8; margin: 0 0 .6rem; }
+  .p-card .p-text { font-size: 1.25rem; margin: 0 0 .7rem; flex: 1; }
+  .p-card .p-dots { margin: 0 0 .7rem; }
   .p-more { font-family: "Rubik", sans-serif; font-weight: 600; font-size: .95rem; text-decoration: underline;
             text-underline-offset: .2em; cursor: pointer; align-self: flex-start; }
   .p-tag { font-family: "Rubik", sans-serif; font-size: .75rem; border: 1px solid currentColor; border-radius: 999px;
            padding: .1em .6em; margin-right: .35em; white-space: nowrap; display: inline-block; margin-bottom: .3em; }
 
-  /* Project sections on the Projects page */
-  .p-section { scroll-margin-top: 1rem; border-top: 1px solid currentColor; padding-top: 1.6rem; margin-top: 2.2rem; }
-  .p-section h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin: .15rem 0; padding: 0; line-height: 1.05; }
-  .p-section h3 { font-size: 1.5rem; margin: 1.2rem 0 .2rem; padding: 0; }
-  .p-section .p-sub { font-family: "Rubik", sans-serif; font-size: 1rem; opacity: .85; margin: 0 0 .6rem; }
-  .p-how { list-style: none; padding: 0; margin: .4rem 0 0; }
-  .p-how li { display: flex; gap: .5rem; align-items: flex-start; margin: 0 0 .55rem; }
-  .p-how .p-dot { flex: none; margin-top: .15em; }
+  /* The six outcomes on the Overview */
+  .p-outcome { border-left: 8px solid var(--oc); padding: .2rem 0 .2rem 1rem; margin: 1.4rem 0; }
+  .p-outcome h3 { font-size: 1.6rem; margin: 0; padding: 0; }
+  .p-outcome .p-official { font-family: "Rubik", sans-serif; font-size: .9rem; opacity: .75; margin: .2rem 0 .4rem; }
+  .p-outcome ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+
+  /* Projects page: each project's live tool or charts sit in a frame of their own after its write-up
+     (the scenes themselves bring their own styles, project_scenes.py). */
+  [class*="st-key-tool-"] { border: 2px solid currentColor; border-radius: 18px; padding: 1.1rem 1.4rem 1.3rem;
+                            margin-top: 2.4rem; }
+  .p-tool__title { font-size: clamp(1.8rem, 3.5vw, 2.4rem) !important; margin: .1rem 0 .2rem !important; padding: 0 !important; }
   .p-embed { width: 100%; height: 760px; border: 1px solid #f2ead3; border-radius: 12px; background: #fff; }
   .p-toc { font-family: "Rubik", sans-serif; display: flex; flex-wrap: wrap; gap: .4rem .9rem; margin: .6rem 0 0; font-size: .95rem; }
   .p-back { font-family: "Rubik", sans-serif; font-size: .9rem; margin-top: 1rem; display: inline-block; }
@@ -213,7 +227,7 @@ if (!window.__portfolioSectionLinks) {
     window.CustomSiteHeader.goTo(h, a.dataset.goPage, a.dataset.goSection ? { scrollTo: a.dataset.goSection } : {});
   });
 }
-// Arrived with an address like /projects#six-sigma: Streamlit draws the page after load, so wait
+// Arrived with an address like /projects#food-insecurity: Streamlit draws the page after load, so wait
 // for the section, then scroll to it.
 if (location.hash.length > 1 && window.__portfolioHashDone !== location.href) {
   window.__portfolioHashDone = location.href;

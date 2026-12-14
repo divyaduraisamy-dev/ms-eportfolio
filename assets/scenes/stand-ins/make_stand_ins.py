@@ -1,6 +1,6 @@
-"""Draw the stand-in pictures for the Overview, until Divya's own drawings replace them.
+"""Draw the stand-in pictures for the Projects page scenes, until Divya's own drawings replace them.
 
-    uv run --with resvg-py --with pillow python assets/overview/stand-ins/make_stand_ins.py
+    uv run --with resvg-py --with pillow python assets/scenes/stand-ins/make_stand_ins.py
 
 Same style and code as the Keep or Toss stand-ins on divyaduraisamy.org (one even, round-ended marker
 line that wobbles; loose looping crayon scribbles under it). Each drawing is drawn as SVG, then
@@ -10,7 +10,7 @@ saved as two transparent WebP layers (small enough to send inside the page):
     <name>-color.webp  scribbled colour, used as it is (the book stack)
     <name>-fill.webp   scribbles in black only (the outcome pieces): the page paints them in the
                        outcome's colour, so the colour always matches
-A drawing of yours with the same name in assets/overview/ (webp, png or svg) is used instead.
+A drawing of yours with the same name in assets/scenes/ (webp, png or svg) is used instead.
 """
 
 from __future__ import annotations
