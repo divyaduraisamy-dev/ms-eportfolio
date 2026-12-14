@@ -15,6 +15,11 @@ uv run streamlit run app.py --server.port 8501 --server.headless true
 - `portfolio_content.py`: all the words (outcomes, projects, intro, Video and Blog notes). Set
   `DRAFT = False` once the text is reviewed.
 - `app.py`: lays out the four pages.
+- `overview_scenes.py` + `ui-scrapbook/custom-features/overview-scenes.js`: the Overview's scroll
+  scenes, where each project's drawing sends its outcome pieces out to their speech bubbles.
+- `assets/overview/`: the drawings for those scenes. `DRAWINGS.md` there lists what's still a
+  stand-in; a drawing saved with the listed name replaces its stand-in automatically. The stand-ins
+  are redrawn with `uv run --with resvg-py --with pillow python assets/overview/stand-ins/make_stand_ins.py`.
 - `site_effects.py` + `ui-scrapbook/`: the design features, copied from the personal site.
 - `walk_planner.py`, `heat_model.py`, `data/`: the live Dog Exercise Heat Forecast.
 - `projects/six-sigma/make_charts.py`: redraws the Six Sigma charts from `dog_walk_data.xlsx`

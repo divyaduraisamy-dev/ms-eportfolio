@@ -3,10 +3,11 @@
 DRAFT = True shows a small "draft" note at the top of Overview and Projects. Set it to False once
 you've reviewed the text.
 
-Outcomes: each has a colour used everywhere it appears (chips on cards, dots on project pages, the
-bar beside it on the Overview). Projects: listed in the order they appear; `outcomes` maps an
-outcome number to one sentence on how that project shows it (that sentence appears on the Projects
-page and under the outcome on the Overview).
+Outcomes: each has a colour used everywhere it appears (the drawn pieces on the Overview, the dots
+on the Projects page). Projects: listed in the order they appear; `outcomes` maps an outcome number
+to one sentence on how that project shows it (on the Projects page), and `bubbles` gives the same
+idea in a few words for the Overview's speech bubbles. `scene` names the Overview drawing
+(assets/overview/<scene>-scene-*); a project without one isn't on the Overview.
 """
 
 from __future__ import annotations
@@ -78,6 +79,8 @@ class Project:
     summary: str            # the card on the Overview (2-3 sentences)
     outcomes: dict[int, str]
     sections: list[Section]
+    scene: str = ""         # the Overview drawing: "dog", "food", "books", "recipe" ("" = not on the Overview)
+    bubbles: dict[int, str] = field(default_factory=dict)   # outcome number -> a few words for its bubble
     credit: str = ""
     extra: str = ""         # what app.py adds under the text: "heat", "six-sigma", "food", "recipe"
     link: tuple[str, str] | None = None   # (button text, address)
@@ -125,6 +128,15 @@ PROJECTS = [
             ]),
         ],
         extra="heat",
+        scene="dog",
+        bubbles={
+            1: "Measurements of 46 dogs, plus a live weather forecast",
+            2: "From research data to the best times to walk today",
+            3: "A machine learning model predicts a dog's body heat",
+            4: "Python, from cleaning the data to the live tool",
+            5: "A simple Low, Moderate or High for every hour",
+            6: "Clear that it's guidance, not veterinary advice",
+        },
     ),
     Project(
         id="six-sigma",
@@ -224,6 +236,15 @@ PROJECTS = [
             ]),
         ],
         extra="food",
+        scene="food",
+        bubbles={
+            1: "Five public data sources, from the nation down to counties",
+            2: "Shows where support makes a real difference",
+            3: "Charts over time, by region and by income",
+            4: "All in Python, in a Jupyter notebook",
+            5: "One plain takeaway under every chart",
+            6: "Open about what state-level data can't show",
+        },
     ),
     Project(
         id="next-chapter",
@@ -274,6 +295,14 @@ PROJECTS = [
                 "turned directly into features.",
             ]),
         ],
+        scene="books",
+        bubbles={
+            1: "A catalog of 4,961 books, searchable by meaning",
+            3: "AI finds, scores and picks a varied top five",
+            4: "Python and Streamlit with AI language tools",
+            5: "A short \"why this book\" note for every pick",
+            6: "Age limits in code, private by default, 16 safety tests",
+        },
     ),
     Project(
         id="recipe-finder",
@@ -318,6 +347,15 @@ PROJECTS = [
         ],
         extra="recipe",
         link=("Open the Recipe Finder in a new tab", "https://macsc-recipe-finder-1.streamlit.app/"),
+        scene="recipe",
+        bubbles={
+            1: "About 15,800 recipes, organized for quick search",
+            2: "Shaped by the pantry's own client survey",
+            3: "A fit score for simple, quick, healthy meals",
+            4: "Python and Streamlit, as learned in IST 688",
+            5: "Large text, light and dark modes, and Spanish",
+            6: "Built around what clients really have at home",
+        },
     ),
 ]
 
@@ -326,8 +364,8 @@ INTRO = [
     "I'm Divya Duraisamy, and this is my portfolio for Syracuse University's Master of Applied Data Science. "
     "Data science is about using information to answer real questions, and a lot of my work comes back to "
     "people's health and everyday lives, from food access to my dog, Kovu.",
-    "Below are the five projects I chose, followed by the six skills the program is built around and how each "
-    "project shows them. Every project has a full write-up on the Projects page.",
+    "The program is built around six skills, each with its own colour below. As you scroll, each project sends "
+    "out the skills it shows. Click a drawing to read the full project.",
 ]
 
 VIDEO_NOTE = "Coming soon: a 1 to 2 minute video with my thoughts on the program and what I learned."
