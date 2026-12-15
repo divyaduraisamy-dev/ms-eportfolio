@@ -130,7 +130,7 @@ PROJECTS = [
     ),
     Project(
         id="food-insecurity",
-        title="Who Goes Hungry in the U.S., and Why?",
+        title="Who Experiences Food Insecurity in the U.S. and What Plays a Role?",
         subtitle="An analysis of food insecurity from the whole country down to counties",
         courses=["IST 652 Scripting for Data Analysis"],
         summary="About 1 in 7 U.S. households struggled to afford enough food in 2024. I combined public data "
