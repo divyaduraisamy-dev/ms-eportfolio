@@ -22,14 +22,14 @@ stand-in of the same name from `stand-ins/` (drawn in your marker-and-scribble s
 
 ## 1. Scenes
 
-Three of the four scenes already use your drawings from divyaduraisamy.org (copied here, resized).
+Two of the four scenes use your drawings from divyaduraisamy.org (copied here, resized). Your bowl-and-can drawing (`recipe-scene`) is no longer used: you asked for it to come off the Recipe Finder.
 To replace one, save a new drawing with the same name.
 
 | Done | File name | What it is |
 |---|---|---|
 | ☑ | `dog-scene` | Your walk button: you walking KOVU over "What time should we go on a walk?" (ink only) |
 | ☑ | `food-scene` | Your tables of grocery bags (ink + colour) |
-| ☑ | `recipe-scene` | Your "Show me recipes" bowl beside the can with the "Try it out" hand (ink + colour) |
+| ☐ | `chopped-scene` | Recipe Finder, beside its section of the Blog (not on the Projects page). **Stand-in for now:** fruits and vegetables chopped on a cutting board, with the knife (ink + colour). Spaghetti would work too |
 | ☐ | `books-scene` | Next Chapter. **Stand-in for now:** a stack of books and a reading lamp |
 | ☑ | `bubble` | The frame around each heading bubble ("The problem", "What I did"): the hand-drawn box from your password page (ink only) |
 | ☑ | `walking-kovu` | The Blog page's reading line: you walking KOVU, cut from your walk button drawing (ink only) |

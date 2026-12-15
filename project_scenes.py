@@ -40,7 +40,7 @@ ORIGINS = {
     "dog": (0.55, 0.6),      # the middle of the "What time should we go on a walk?" bubble
     "food": (0.5, 0.28),     # the grocery bags on the tables
     "books": (0.32, 0.55),   # the middle of the book stack
-    "recipe": (0.79, 0.29),  # the fish on the can
+    "chopped": (0.5, 0.45),  # the cutting board (only used if the Projects page shows it again)
 }
 
 

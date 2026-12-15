@@ -81,7 +81,7 @@ class Project:
     credit: str = ""
     extra: str = ""         # what app.py adds after the write-up: "heat", "food", "recipe" or "examples"
     link: tuple[str, str] | None = None   # (button text, address)
-    scene: str = ""         # the Projects page drawing: assets/scenes/<scene>-scene-* ("dog", "food", "books", "recipe")
+    scene: str = ""         # the project's drawing: assets/scenes/<scene>-scene-* ("dog", "food", "books", "chopped")
     scene_art: bool = True  # False: no drawing on the Projects page (its outcomes still show)
 
 
@@ -272,8 +272,8 @@ PROJECTS = [
         ],
         extra="recipe",
         link=("Open the Recipe Finder in a new tab", "https://macsc-recipe-finder-1.streamlit.app/"),
-        scene="recipe",
-        scene_art=False,  # Divya removed the bowl-and-can drawing from this project (the Blog still shows it)
+        scene="chopped",  # chopped fruits and vegetables, beside the Recipe Finder's section of the Blog
+        scene_art=False,  # no drawing on the Projects page (Divya removed the bowl-and-can drawing)
     ),
 ]
 
@@ -293,7 +293,7 @@ BLOG_NOTE = "Coming soon: a reflection on my time in the program."
 # ---- Blog ------------------------------------------------------------------------------------------
 # The Blog page shows BLOG_TITLE and then each BlogSection in order (BLOG_NOTE only while BLOG is empty).
 # level 2 = a section, 3 = a part inside one. `drawing` puts a project's drawing beside it (a scene name
-# from assets/scenes/: "dog", "food", "books", "recipe"), swaying slowly as it scrolls into view.
+# from assets/scenes/: "dog", "food", "books", "chopped"), swaying slowly as it scrolls into view.
 
 @dataclass
 class BlogSection:
@@ -433,7 +433,7 @@ BLOG = [
         "It also brought the whole program together for me: preparing messy data, building an app people can "
         "actually use, and designing with the people it serves in mind. Working on something real, outside of "
         "class, showed me how much of what I learned carries over beyond data science.",
-    ], drawing="recipe"),
+    ], drawing="chopped"),
     BlogSection("My favorite class", [
         "My favorite class was IST 707 Applied Machine Learning. It had one of the harder learning curves for me, "
         "but I was surprised by how much I learned.",

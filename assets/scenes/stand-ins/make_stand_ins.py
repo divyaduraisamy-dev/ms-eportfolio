@@ -288,9 +288,65 @@ def books(d):
     d.shape(shade, YELLOW, straight=True, scale=0.6)
 
 
+# ---------- the Recipe Finder (Blog) scene ----------
+def chopped(d):
+    """Fruits and vegetables chopped on a cutting board, with the knife beside it."""
+    d.ink_width = 7
+    # the board, tilted a little, with a handle and its hole on the right
+    board = rot(rect(60, 330, 470, 190), 295, 425, -3)
+    d.shape(board, TAN, straight=True, scale=0.8)
+    handle = rot(rect(530, 392, 52, 66), 295, 425, -3)
+    d.shape(handle, TAN, straight=True, scale=0.5)
+    d.line(ellipse(560, 423, 10, 10, n=10), closed=True, wobble=1)
+    # tomato slices: red, with the seed pockets inside
+    for cx, cy, r in ((165, 425, 46), (255, 458, 40)):
+        d.shape(ellipse(cx, cy, r, r * 0.95, n=22), RED, scale=0.55)
+        d.line(ellipse(cx, cy, r * 0.72, r * 0.68, n=18), closed=True, wobble=1.5)
+        for k in range(4):
+            a = k * math.pi / 2 + 0.4
+            d.line(ellipse(cx + math.cos(a) * r * 0.38, cy + math.sin(a) * r * 0.36, r * 0.14, r * 0.2, n=8),
+                   closed=True, wobble=0.8)
+    # carrot coins
+    for cx, cy in ((335, 392), (372, 428), (330, 455), (398, 474), (352, 500)):
+        d.shape(ellipse(cx, cy, 21, 19, n=14), ORANGE, scale=0.4)
+        d.line(ellipse(cx, cy, 8, 7, n=8), closed=True, wobble=0.8)
+    # cucumber rounds
+    for cx, cy, r in ((462, 398, 31), (478, 462, 28)):
+        d.shape(ellipse(cx, cy, r, r * 0.96, n=18), PALE_GREEN, scale=0.45)
+        d.line(ellipse(cx, cy, r * 0.62, r * 0.6, n=14), closed=True, wobble=1)
+        for k in range(5):
+            a = k * 2 * math.pi / 5
+            d.line([(cx + math.cos(a) * r * 0.32, cy + math.sin(a) * r * 0.32),
+                    (cx + math.cos(a) * r * 0.36 + 2, cy + math.sin(a) * r * 0.36 + 1)], wobble=0.3, width=9)
+    # broccoli florets, spilling off the top of the board
+    for cx, cy, r, turn in ((115, 300, 40, -8), (190, 282, 30, 10)):
+        crown = rot(wavy(cx, cy, r, waves=7, depth=0.16, squash=0.8), cx, cy, turn)
+        d.shape(crown, GREEN, scale=0.5)
+        stem = rot([(cx - r * 0.25, cy + r * 0.6), (cx - r * 0.2, cy + r * 1.35), (cx + r * 0.22, cy + r * 1.35),
+                    (cx + r * 0.28, cy + r * 0.6)], cx, cy, turn)
+        d.shape(stem, PALE_GREEN, closed=False, straight=True, scale=0.4)
+    # apple slices: half moons, cream inside with the red skin along the curve and a seed
+    for cx, cy, turn in ((290, 268, -18), (362, 262, 14)):
+        outline = rot(arc(cx, cy, 44, 44, 0, math.pi, n=14), cx, cy, turn)
+        d.fill(outline + [outline[0]], CREAM, scale=0.4)
+        skin = rot(arc(cx, cy, 44, 44, 0, math.pi, n=14) + arc(cx, cy, 34, 34, math.pi, 0, n=14), cx, cy, turn)
+        d.fill(skin, RED, scale=0.3)
+        d.line(outline + [outline[0]], closed=True, wobble=1.5)
+        seed_x, seed_y = rot([(cx, cy + 14)], cx, cy, turn)[0]
+        d.line(ellipse(seed_x, seed_y, 4, 7, n=6), closed=True, wobble=0.5)
+    # the knife, lying above the board
+    blade = [(395, 262), (520, 214), (532, 230), (412, 284)]
+    d.shape(blade, GREY, straight=True, scale=0.45)
+    knife_handle = [(520, 214), (586, 188), (594, 208), (532, 230)]
+    d.shape(knife_handle, BROWN, straight=True, scale=0.4)
+    for x, y in ((548, 210), (572, 200)):
+        blob(d, x, y, width=10)
+
+
 # name: (drawing, colour layer, saved width in pixels). Scenes are cropped to the drawing; pieces stay square.
 DRAWINGS = {
     "books-scene": (books, "color", 900),
+    "chopped-scene": (chopped, "color", 960),
     "piece-1-data": (clipboard, "fill", 300),
     "piece-2-action": (lightbulb, "fill", 300),
     "piece-3-model": (bar_chart, "fill", 300),
