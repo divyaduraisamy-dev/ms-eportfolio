@@ -1,0 +1,137 @@
+{
+ "made": "2026-12-15",
+ "model": "gpt-5.4-mini",
+ "examples": [
+  {
+   "id": "niece",
+   "label": "A gift for a niece who loves soccer",
+   "prompt": "I'm looking for a book to gift my niece. She's 9 and loves soccer.",
+   "reply": "Here are a few good fits for a 9-year-old soccer fan: **Lola Levine Is Not Mean!**, **The Soccer Shoe Clue**, and **No Girls Allowed**. One is more about teamwork, and one leans more into mystery and teasing, so if you want, I can narrow it down by mood.",
+   "removed_titles": [],
+   "searches": [
+    {
+     "request": "Books for a 9-year-old who loves soccer. Looking for age-appropriate stories or nonfiction with soccer, sports, teamwork, competition, or a girl-friendly gift feel.",
+     "ages": [
+      "Early readers and chapter books (ages 6-9)",
+      "Middle grade (ages 8-12)"
+     ]
+    }
+   ],
+   "books": [
+    {
+     "title": "Lola Levine Is Not Mean!",
+     "authors": "Monica Brown, Angela  Dominguez",
+     "age": "Early readers and chapter books (ages 6-9)",
+     "genres": "realistic",
+     "reason": "A soccer story about teamwork, competition, and learning from a mistake.",
+     "isbn13": "9780316258364",
+     "content_notes": "",
+     "award": false,
+     "borrow_online": false,
+     "cover": "https://covers.openlibrary.org/b/isbn/9780316258364-M.jpg"
+    },
+    {
+     "title": "The Soccer Shoe Clue",
+     "authors": "Carolyn Keene",
+     "age": "Early readers and chapter books (ages 6-9)",
+     "genres": "mystery",
+     "reason": "A soccer mystery with team tricks and competition for an early reader.",
+     "isbn13": "9781442467606",
+     "content_notes": "",
+     "award": false,
+     "borrow_online": false,
+     "cover": "https://covers.openlibrary.org/b/id/15141267-M.jpg"
+    },
+    {
+     "title": "No Girls Allowed",
+     "authors": "Francine Pascal",
+     "age": "Early readers and chapter books (ages 6-9)",
+     "genres": "general",
+     "reason": "A girl soccer star story, though it focuses more on teasing than sports.",
+     "isbn13": "9780553482089",
+     "content_notes": "",
+     "award": false,
+     "borrow_online": true,
+     "cover": "https://covers.openlibrary.org/b/isbn/9780553482089-M.jpg"
+    }
+   ]
+  },
+  {
+   "id": "big-sister",
+   "label": "A new big sister",
+   "prompt": "My friend's 4-year-old is about to become a big sister. What book could I give the family?",
+   "reply": "A gentle choice from the set I found is **Big Sister Dora!**. It’s a simple, reassuring story about a new baby joining the family, and the others are more loosely related to sibling changes.\n\nIf you want, I can also help you narrow it to more funny, more emotional, or more “new baby at home” picks.",
+   "removed_titles": [],
+   "searches": [
+    {
+     "request": "Picture books for a 4-year-old about becoming a big sister, with a warm, reassuring family story about welcoming a new baby and handling mixed feelings or big changes.",
+     "ages": [
+      "Picture books (ages 4-8)"
+     ]
+    }
+   ],
+   "books": [
+    {
+     "title": "There's a House Inside My Mummy",
+     "authors": "Giles Andreae, Vanessa Cabban",
+     "age": "Picture books (ages 4-8)",
+     "genres": "poetry, realistic, humor",
+     "reason": "A child's-eye view of waiting for a new baby, but it's about a brother, not a big sister.",
+     "isbn13": "9781841210681",
+     "content_notes": "",
+     "award": false,
+     "borrow_online": false,
+     "cover": "https://covers.openlibrary.org/b/isbn/9781841210681-M.jpg"
+    },
+    {
+     "title": "A Packet of Seeds",
+     "authors": "Deborah Hopkinson, Bethanne Andersen",
+     "age": "Picture books (ages 4-8)",
+     "genres": "historical, realistic",
+     "reason": "A warm family story about welcoming a new baby, but not about becoming a big sister.",
+     "isbn13": "9780060090890",
+     "content_notes": "",
+     "award": false,
+     "borrow_online": false,
+     "cover": "https://covers.openlibrary.org/b/isbn/9780060090890-M.jpg"
+    },
+    {
+     "title": "Good Knight Sleep Tight",
+     "authors": "David Melling",
+     "age": "Picture books (ages 4-8)",
+     "genres": "adventure, animals",
+     "reason": "A baby-sibling story with mixed feelings, but it focuses on a big brother and royal setting.",
+     "isbn13": "9780764158780",
+     "content_notes": "",
+     "award": false,
+     "borrow_online": true,
+     "cover": "https://covers.openlibrary.org/b/isbn/9780764158780-M.jpg"
+    },
+    {
+     "title": "Big Sister Dora!",
+     "authors": "Alison Inches, Dave Aikins",
+     "age": "Picture books (ages 4-8)",
+     "genres": "fantasy",
+     "reason": "A simple, reassuring story about a new baby joining the family, fitting a young big sister.",
+     "isbn13": "9780689878466",
+     "content_notes": "",
+     "award": false,
+     "borrow_online": true,
+     "cover": "https://covers.openlibrary.org/b/isbn/9780689878466-M.jpg"
+    },
+    {
+     "title": "Rhymes for Annie Rose",
+     "authors": "Shirley Hughes",
+     "age": "Picture books (ages 4-8)",
+     "genres": "poetry, nonfiction, animals",
+     "reason": "Heart-warming and gentle, but it’s about Annie Rose’s world, not becoming a big sister.",
+     "isbn13": "9780763629403",
+     "content_notes": "",
+     "award": false,
+     "borrow_online": true,
+     "cover": "https://covers.openlibrary.org/b/isbn/9780763629403-M.jpg"
+    }
+   ]
+  }
+ ]
+}

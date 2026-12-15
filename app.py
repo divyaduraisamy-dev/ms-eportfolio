@@ -11,6 +11,7 @@ import streamlit as st
 
 import blog_page
 import heat_model
+import next_chapter_examples
 import portfolio_content as content
 import project_scenes
 import site_effects as fx
@@ -20,7 +21,7 @@ import walk_planner
 # After a push, that mixes new and old code (the live site broke once until a reboot), so reload
 # them each run, each after the ones it uses. The trained model itself stays cached
 # (st.cache_resource), so this costs very little.
-for module in (heat_model, walk_planner, content, fx, project_scenes, blog_page):
+for module in (heat_model, walk_planner, content, fx, project_scenes, blog_page, next_chapter_examples):
     importlib.reload(module)
 
 st.set_page_config(page_title=content.SITE_TITLE, layout="wide")
@@ -99,6 +100,7 @@ TOOLS = {
     "heat": ("Try it: the live forecast", "Try it"),
     "food": ("The charts", ""),
     "recipe": ("Try it: the live app", "Try it"),
+    "examples": ("See it in use", ""),
 }
 
 
@@ -133,6 +135,8 @@ def extra(p: content.Project) -> None:
         st.caption("The USDA estimates food insecurity by state, so every county shares its state's rate.")
     elif p.extra == "recipe":
         st.iframe(p.link[1] + "?embed=true", height=760)
+    elif p.extra == "examples":
+        next_chapter_examples.render()
     if p.link:
         st.link_button(p.link[0], p.link[1])
 

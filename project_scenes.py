@@ -193,7 +193,7 @@ def render(project: content.Project, number: int, total: int, skip: tuple[str, .
     images = _Images()
     tags = "".join(f'<span class="p-tag">{escape(c)}</span>' for c in project.courses)
     credit = f'<p class="p-sub">{escape(project.credit)}</p>' if project.credit else ""
-    art = drawing(images, *layers(f"{project.scene}-scene")) if project.scene else ""
+    art = drawing(images, *layers(f"{project.scene}-scene")) if project.scene and project.scene_art else ""
     side = f'<div class="p-scene__side"><div class="p-scene__art">{art}</div>{outcomes(images, project)}</div>'
     points = "".join(point(s) for s in project.sections if s.heading not in skip)
     ox, oy = ORIGINS.get(project.scene, (0.5, 0.5))

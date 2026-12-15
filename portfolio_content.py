@@ -79,9 +79,10 @@ class Project:
     outcomes: dict[int, str]
     sections: list[Section]
     credit: str = ""
-    extra: str = ""         # the live tool or charts app.py adds after the write-up: "heat", "food", "recipe"
+    extra: str = ""         # what app.py adds after the write-up: "heat", "food", "recipe" or "examples"
     link: tuple[str, str] | None = None   # (button text, address)
     scene: str = ""         # the Projects page drawing: assets/scenes/<scene>-scene-* ("dog", "food", "books", "recipe")
+    scene_art: bool = True  # False: no drawing on the Projects page (its outcomes still show)
 
 
 PROJECTS = [
@@ -224,6 +225,7 @@ PROJECTS = [
                 "turned directly into features.",
             ]),
         ],
+        extra="examples",   # real conversations with the app (next_chapter_examples.py)
         scene="books",
     ),
     Project(
@@ -271,6 +273,7 @@ PROJECTS = [
         extra="recipe",
         link=("Open the Recipe Finder in a new tab", "https://macsc-recipe-finder-1.streamlit.app/"),
         scene="recipe",
+        scene_art=False,  # Divya removed the bowl-and-can drawing from this project (the Blog still shows it)
     ),
 ]
 

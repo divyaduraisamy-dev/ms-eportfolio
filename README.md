@@ -26,6 +26,10 @@ uv run streamlit run app.py --server.port 8501 --server.headless true
 - `site_effects.py` + `ui-scrapbook/`: the design features, copied from the personal site.
 - `walk_planner.py`, `heat_model.py`, `data/`: the live Dog Exercise Heat Forecast.
 - `projects/food-insecurity/charts/`: charts from the IST 652 notebook.
+- `next_chapter_examples.py` + `projects/next-chapter/`: "See it in use" under Next Chapter: two real
+  conversations with the class app, set ahead of time, saved in `examples.json` by `make_examples.py`
+  (it runs the class app with its OpenAI key; the site itself never calls OpenAI). The public version
+  of the app is paused in `~/Downloads/next-chapter` (see its STATUS.md).
 
 ## Dependencies
 
