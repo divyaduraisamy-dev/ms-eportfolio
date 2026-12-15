@@ -261,10 +261,10 @@ PROJECTS = [
                 "Filters for time, ingredients, difficulty, diet, cuisine and appliances.",
                 "A side panel with a \"Keep or Toss?\" food storage game and tips on how long food lasts.",
             ]),
-            Section("Why it's last", [
-                "This project wasn't for a class. I built it after IST 688, and it brings together what I learned "
-                "across the program: preparing messy data, building an app people can actually use, and "
-                "designing with the people it serves in mind.",
+            Section("How it came together", [
+                "This project was created at my fellowship at the Mech in December 2025/January of 2026 and I "
+                "improved the app after taking IST 688 and learning new simple ways to make the app more "
+                "accessible, efficient, and usable so that is the version presented now.",
             ]),
             Section("Try it", [
                 "The live app is below. If it has been asleep, it may take a minute to wake up.",
@@ -421,7 +421,9 @@ BLOG = [
         "items they would like to try, giving them more autonomy over their food choices. At the time, we were "
         "consistently feeding about 70 to 85 families a week. I also expanded the pantry's recipe library and "
         "introduced additional programming about food preparation.",
-        "After IST 688, I built the MACSC Recipe Finder for the pantry's clients.",
+        "During my fellowship, in December 2025 and January 2026, I built the MACSC Recipe Finder for the "
+        "pantry's clients. After taking IST 688, I improved the app to make it more accessible, efficient and "
+        "usable, and that is the version in this portfolio.",
         "Clients at the pantry often told us they wanted ideas: how to make something healthy and different with "
         "what's in their bag. A client survey in June 2025 showed that most clients were 46 to 79, many needed low "
         "sugar or low sodium food, and the biggest barriers to cooking were time, confidence, space and cost. So "
