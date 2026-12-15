@@ -50,6 +50,28 @@ _CSS = """
   .nc-card .nc-why { font-style: italic; margin: .3rem 0; }
   .nc-card .nc-meta { font-size: .8rem; opacity: .8; }
   .nc-foot { font-family: "Rubik", sans-serif; font-size: .85rem; opacity: .75; margin: .7rem 0 0; }
+
+  /* The example picker: Streamlit's tabs drawn as pill buttons, so it's clear they can be clicked. The one
+     showing is filled in; the other is an outline that fills lightly and underlines on hover. */
+  .st-key-nc-examples { --nc-ink: #f2ead3; --nc-paper: #000; }
+  :root[data-site-theme="light"] .st-key-nc-examples { --nc-ink: #000; --nc-paper: #f2ead3; }
+  .st-key-nc-examples [role="tablist"] { display: flex; flex-wrap: wrap; gap: .6rem; border: none; box-shadow: none;
+                                         padding: .2rem 0 .5rem; overflow: visible; }
+  .st-key-nc-examples [data-testid="stTab"] { height: auto; padding: .5rem 1.05rem; border: 2px solid var(--nc-ink);
+                                              border-radius: 999px; color: var(--nc-ink); background: transparent;
+                                              cursor: pointer; transition: background .15s; }
+  .st-key-nc-examples [data-testid="stTab"] p { font-family: "Rubik", sans-serif; font-size: .95rem; font-weight: 600;
+                                                line-height: 1.2; margin: 0; color: inherit; }
+  /* Beats the light theme's black text on every Streamlit text block (site_effects.py), so the label follows the pill. */
+  :root .stApp .st-key-nc-examples [data-testid="stTab"] [data-testid="stMarkdownContainer"] { color: inherit; }
+  .st-key-nc-examples [data-testid="stTab"][aria-selected="false"]:hover {
+    background: color-mix(in srgb, var(--nc-ink) 14%, transparent); }
+  .st-key-nc-examples [data-testid="stTab"][aria-selected="false"]:hover p { text-decoration: underline;
+                                                                             text-underline-offset: .2em; }
+  .st-key-nc-examples [data-testid="stTab"][aria-selected="true"] { background: var(--nc-ink); color: var(--nc-paper); }
+  .st-key-nc-examples [data-testid="stTab"]:focus-visible { outline: 2px solid var(--nc-ink); outline-offset: 3px; }
+  .st-key-nc-examples .react-aria-SelectionIndicator,
+  .st-key-nc-examples [role="tablist"]::after { display: none; }
   @media (max-width: 640px) {
     .nc-bubble { max-width: 100%; }
     .nc-search, .nc-cards { margin-left: 0; }
@@ -111,8 +133,9 @@ def render() -> None:
     st.html(_CSS + '<div class="p-wrap"><p class="p-text nc-intro">Real conversations with Next Chapter. Each '
             'question was set ahead of time, and the reply is exactly what the app said, with the books it '
             'picked. Pick one and scroll through it.</p></div>')
-    for tab, example in zip(st.tabs([e["label"] for e in data["examples"]]), data["examples"]):
-        with tab:
-            st.html(_CSS + '<div class="p-wrap">' + conversation(example) + "</div>")
+    with st.container(key="nc-examples"):
+        for tab, example in zip(st.tabs([e["label"] for e in data["examples"]]), data["examples"]):
+            with tab:
+                st.html(_CSS + '<div class="p-wrap">' + conversation(example) + "</div>")
     st.html(f'<div class="p-wrap"><p class="nc-foot">Saved {made:%B} {made.day}, {made.year}, from the class version '
             f'of the app ({escape(data["model"])}, a grown-up with no age setting).</p></div>')
