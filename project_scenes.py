@@ -89,13 +89,19 @@ class _Images:
         return "".join(f'.{name}{{--img:url("{fx.data_uri(path)}")}}' for path, name in self.names.items())
 
 
-def drawing(images: _Images, ink: Path | None, colour: Path | None, fill: Path | None) -> str:
+# Drawings whose lines stay black on the dark page too, instead of turning cream with the text:
+# drawn on a light surface (the cutting board), where cream lines would wash out.
+DARK_INK = {"chopped"}
+
+
+def drawing(images: _Images, ink: Path | None, colour: Path | None, fill: Path | None, dark_ink: bool = False) -> str:
     first = ink or colour or fill
     if not first:
         return ""
     parts = [f'<span class="p-draw__{kind} {images(path)}"></span>'
              for kind, path in (("color", colour), ("fill", fill), ("ink", ink)) if path]
-    return f'<span class="p-draw" style="aspect-ratio:{_ratio(first)}">{"".join(parts)}</span>'
+    dark = " p-draw--dark-ink" if dark_ink else ""
+    return f'<span class="p-draw{dark}" style="aspect-ratio:{_ratio(first)}">{"".join(parts)}</span>'
 
 
 def piece(images: _Images, scene: str, number: int) -> str:
@@ -134,6 +140,7 @@ _CSS = """
   .p-draw__fill, .p-draw__ink { -webkit-mask: var(--img) center / 100% 100% no-repeat; mask: var(--img) center / 100% 100% no-repeat; }
   .p-draw__fill { background: var(--oc, currentColor); }
   .p-draw__ink { background: currentColor; }
+  .p-draw--dark-ink .p-draw__ink { background: #000; }
 
   /* A project: a clear start, then the drawing (kept in view on wide screens) beside the write-up */
   .p-scene { scroll-margin-top: 1rem; border-top: 3px solid currentColor; padding-top: 1.6rem; margin-top: 4.5rem; }
@@ -193,7 +200,8 @@ def render(project: content.Project, number: int, total: int, skip: tuple[str, .
     images = _Images()
     tags = "".join(f'<span class="p-tag">{escape(c)}</span>' for c in project.courses)
     credit = f'<p class="p-sub">{escape(project.credit)}</p>' if project.credit else ""
-    art = drawing(images, *layers(f"{project.scene}-scene")) if project.scene and project.scene_art else ""
+    art = (drawing(images, *layers(f"{project.scene}-scene"), dark_ink=project.scene in DARK_INK)
+           if project.scene and project.scene_art else "")
     side = f'<div class="p-scene__side"><div class="p-scene__art">{art}</div>{outcomes(images, project)}</div>'
     points = "".join(point(s) for s in project.sections if s.heading not in skip)
     ox, oy = ORIGINS.get(project.scene, (0.5, 0.5))

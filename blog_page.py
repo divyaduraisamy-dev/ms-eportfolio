@@ -32,6 +32,7 @@ _CSS = """
   .p-draw__fill, .p-draw__ink { -webkit-mask: var(--img) center / 100% 100% no-repeat; mask: var(--img) center / 100% 100% no-repeat; }
   .p-draw__fill { background: var(--oc, currentColor); }
   .p-draw__ink { background: currentColor; }
+  .p-draw--dark-ink .p-draw__ink { background: #000; }  /* project_scenes.DARK_INK: lines stay black */
 
   .b-post { max-width: 64rem; padding-bottom: 7rem; }
   .b-post .b-title { font-size: clamp(2.4rem, 5.5vw, 3.6rem); line-height: 1.02; margin: 1.4rem 0 .2rem; padding: 0; }
@@ -92,7 +93,7 @@ def _paragraphs(section: content.BlogSection) -> str:
 
 
 def _figure(images: scenes._Images, scene: str) -> str:
-    art = scenes.drawing(images, *scenes.layers(f"{scene}-scene"))
+    art = scenes.drawing(images, *scenes.layers(f"{scene}-scene"), dark_ink=scene in scenes.DARK_INK)
     project = next((p for p in content.PROJECTS if p.scene == scene), None)
     if not art or not project:
         return ""
