@@ -262,9 +262,10 @@ PROJECTS = [
                 "A side panel with a \"Keep or Toss?\" food storage game and tips on how long food lasts.",
             ]),
             Section("How it came together", [
-                "This project was created at my fellowship at the Mech in December 2025/January of 2026 and I "
-                "improved the app after taking IST 688 and learning new simple ways to make the app more "
-                "accessible, efficient, and usable so that is the version presented now.",
+                "This project was created at my New York State Public Health fellowship at the Mechanicville Area "
+                "Community Services Center in December 2025/January of 2026 and I improved the app after taking "
+                "IST 688 and learning new simple ways to make the app more accessible, efficient, and usable so "
+                "that is the version presented now.",
             ]),
             Section("Try it", [
                 "The live app is below. If it has been asleep, it may take a minute to wake up.",
