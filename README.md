@@ -20,6 +20,9 @@ uv run streamlit run app.py --server.port 8501 --server.headless true
 - `assets/scenes/`: the drawings for those scenes. `DRAWINGS.md` there lists what's still a
   stand-in; a drawing saved with the listed name replaces its stand-in automatically. The stand-ins
   are redrawn with `uv run --with resvg-py --with pillow python assets/scenes/stand-ins/make_stand_ins.py`.
+- `blog_page.py` + `ui-scrapbook/custom-features/blog-motion.js`: the Blog page. The post itself is
+  `BLOG` in `portfolio_content.py`; the walking KOVU along the bottom marks how far you've read, and
+  the project drawings sway beside their sections.
 - `site_effects.py` + `ui-scrapbook/`: the design features, copied from the personal site.
 - `walk_planner.py`, `heat_model.py`, `data/`: the live Dog Exercise Heat Forecast.
 - `projects/food-insecurity/charts/`: charts from the IST 652 notebook.

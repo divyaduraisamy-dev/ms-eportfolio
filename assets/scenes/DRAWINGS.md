@@ -32,6 +32,7 @@ To replace one, save a new drawing with the same name.
 | ☑ | `recipe-scene` | Your "Show me recipes" bowl beside the can with the "Try it out" hand (ink + colour) |
 | ☐ | `books-scene` | Next Chapter. **Stand-in for now:** a stack of books and a reading lamp |
 | ☑ | `bubble` | The frame around each heading bubble ("The problem", "What I did"): the hand-drawn box from your password page (ink only) |
+| ☑ | `walking-kovu` | The Blog page's reading line: you walking KOVU, cut from your walk button drawing (ink only) |
 
 ## 2. Outcome pieces
 

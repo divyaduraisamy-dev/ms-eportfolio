@@ -9,6 +9,7 @@ from pathlib import Path
 
 import streamlit as st
 
+import blog_page
 import heat_model
 import portfolio_content as content
 import project_scenes
@@ -19,7 +20,7 @@ import walk_planner
 # After a push, that mixes new and old code (the live site broke once until a reboot), so reload
 # them each run, each after the ones it uses. The trained model itself stays cached
 # (st.cache_resource), so this costs very little.
-for module in (heat_model, walk_planner, content, fx, project_scenes):
+for module in (heat_model, walk_planner, content, fx, project_scenes, blog_page):
     importlib.reload(module)
 
 st.set_page_config(page_title=content.SITE_TITLE, layout="wide")
@@ -136,6 +137,14 @@ def extra(p: content.Project) -> None:
         st.link_button(p.link[0], p.link[1])
 
 
+def blog() -> None:
+    if not content.BLOG:
+        coming_soon("Blog", content.BLOG_NOTE)()
+        return
+    blog_page.render(draft_note())
+    fx.wave_field()
+
+
 def coming_soon(title: str, note: str):
     def page() -> None:
         html(f'<h1>{escape(title)}</h1><p class="p-text">{escape(note)}</p>')
@@ -147,7 +156,7 @@ PAGES = {
     "home": (overview, "Overview", None),
     "projects": (projects, "Projects", "projects"),
     "video": (coming_soon("Video", content.VIDEO_NOTE), "Video", "video"),
-    "blog": (coming_soon("Blog", content.BLOG_NOTE), "Blog", "blog"),
+    "blog": (blog, "Blog", "blog"),
 }
 
 
