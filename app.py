@@ -87,8 +87,7 @@ def overview() -> None:
 
 def projects() -> None:
     toc = "".join(f'<a href="#{p.id}">{escape(p.title)}</a>' for p in content.PROJECTS)
-    html(f'<h1>Projects</h1>{draft_note()}<p class="p-text">Each project in full, written for anyone, '
-         f'with the program outcomes it shows.</p><nav class="p-toc" aria-label="Projects">{toc}</nav>')
+    html(f'<h1>Projects</h1>{draft_note()}<nav class="p-toc" aria-label="Projects">{toc}</nav>')
     for number, p in enumerate(content.PROJECTS, start=1):
         project_section(p, number, len(content.PROJECTS))
     fx.wave_field()
