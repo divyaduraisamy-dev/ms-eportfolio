@@ -12,8 +12,10 @@ uv run streamlit run app.py --server.port 8501 --server.headless true
 
 ## Where things are
 
-- `portfolio_content.py`: all the words (outcomes, projects, intro, Video and Blog notes). Set
-  `DRAFT = False` once the text is reviewed.
+- `portfolio_content.py`: all the words (outcomes, projects, intro, Video page, Blog). `DRAFT = False`
+  (final); `True` brings back the "draft" note at the top of the pages.
+- `assets/video/portfolio-video.mp4`: the Video page's video ("Final video for website.mp4" from Zoom,
+  with its first 1.16 s of silent black cut so it opens on the title slide).
 - `app.py`: lays out the four pages.
 - `project_scenes.py` + `ui-scrapbook/custom-features/project-scenes.js`: the Projects page's scroll
   scenes. Each project's drawing stays in view while its write-up's heading bubbles fly out of it.

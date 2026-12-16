@@ -149,6 +149,13 @@ def blog() -> None:
     fx.wave_field()
 
 
+def video() -> None:
+    html(f'<h1>Video</h1><p class="p-text">{escape(content.VIDEO_INTRO)}</p>')
+    with st.container(key="video-frame"):
+        st.video(str(HERE / content.VIDEO_FILE), alt=content.VIDEO_ALT)
+    fx.wave_field()
+
+
 def coming_soon(title: str, note: str):
     def page() -> None:
         html(f'<h1>{escape(title)}</h1><p class="p-text">{escape(note)}</p>')
@@ -159,7 +166,7 @@ def coming_soon(title: str, note: str):
 PAGES = {
     "home": (overview, "Overview", None),
     "projects": (projects, "Projects", "projects"),
-    "video": (coming_soon("Video", content.VIDEO_NOTE), "Video", "video"),
+    "video": (video, "Video", "video"),
     "blog": (blog, "Blog", "blog"),
 }
 

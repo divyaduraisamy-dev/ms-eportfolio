@@ -1,7 +1,7 @@
 """Everything the ePortfolio says. Edit the text here; app.py lays it out.
 
-DRAFT = True shows a small "draft" note at the top of Overview and Projects. Set it to False once
-you've reviewed the text.
+DRAFT = True shows a small "draft" note at the top of Overview, Projects and Blog. It is False now that
+the site is final; set it back to True to mark the text as under review again.
 
 Outcomes: each has a colour used everywhere it appears (chips on cards, the drawn pieces on the
 Projects page, the bar beside it on the Overview). Projects: listed in the order they appear; `outcomes` maps an
@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-DRAFT = True
+DRAFT = False
 SITE_TITLE = "Divya Duraisamy · MS Applied Data Science ePortfolio"
 LINKEDIN = "https://www.linkedin.com/in/divya-duraisamy-936b94260/"
 # Scrambled email for the header's Contact (base64 of the reversed address), same as divyaduraisamy.org.
@@ -287,7 +287,14 @@ INTRO = [
     "project shows them. Every project has a full write-up on the Projects page.",
 ]
 
-VIDEO_NOTE = "Coming soon: a 1 to 2 minute video with my thoughts on the program and what I learned."
+# The Video page: VIDEO_INTRO above the player, VIDEO_ALT read out by screen readers.
+# "Final video for website.mp4" from the Zoom folder, with its first 1.16 s of silent black cut so the player opens
+# on the title slide (ffmpeg -ss 1.16, H.264 CRF 18, sound copied as is).
+VIDEO_FILE = "assets/video/portfolio-video.mp4"
+VIDEO_INTRO = ("A short video with my thoughts on the program and what I learned, and a look at the four "
+               "projects in this portfolio.")
+VIDEO_ALT = ("Divya presenting slides on the program's six outcomes and the four projects in this portfolio: "
+             "the dog heat risk forecast, food insecurity, Next Chapter and the Recipe Finder.")
 BLOG_NOTE = "Coming soon: a reflection on my time in the program."
 
 

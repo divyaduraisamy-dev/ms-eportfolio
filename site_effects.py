@@ -181,6 +181,10 @@ _PAGE_CSS = """
                             margin-top: 2.4rem; }
   .p-tool__title { font-size: clamp(1.8rem, 3.5vw, 2.4rem) !important; margin: .1rem 0 .2rem !important; padding: 0 !important; }
   .p-embed { width: 100%; height: 760px; border: 1px solid #f2ead3; border-radius: 12px; background: #fff; }
+  /* Video page: the player, framed like the tools, no wider than a comfortable screen. */
+  .st-key-video-frame { max-width: 960px; margin-top: .6rem; }
+  .st-key-video-frame video { display: block; width: 100%; border: 2px solid currentColor; border-radius: 14px;
+                              background: #000; }
   .p-toc { font-family: "Rubik", sans-serif; display: flex; flex-wrap: wrap; gap: .4rem .9rem; margin: .6rem 0 0; font-size: .95rem; }
   .p-back { font-family: "Rubik", sans-serif; font-size: .9rem; margin-top: 1rem; display: inline-block; }
 </style>
